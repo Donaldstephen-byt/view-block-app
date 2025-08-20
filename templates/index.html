@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlogApp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: repeating-radial-gradient(circle,
+                    #fff 10px,
+
+                    rgba(99, 102, 241, 0.4) 50px);
+            color: #111827;
+        }
+
+        .cta-btn {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .hero-section {
+            background: url('./asset/hero-image.jpg') center/cover no-repeat;
+            border-radius: 16px;
+            position: relative;
+            min-height: 28rem;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(99, 102, 241, 0.4);
+            border-radius: 16px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 3rem 1rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-card {
+            background-color: #f3f4f6;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .photo-gallery img {
+            width: 100%;
+            border-radius: 12px;
+            object-fit: cover;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .photo-gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-2 gap-12 items-center">
+
+        <!-- Hero Section -->
+        <section class="hero-section flex items-center justify-center md:col-span-2">
+            <div class="hero-content">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Welcome to BlogApp</h1>
+                <p class="text-white text-lg md:text-xl mb-6">Your modern platform for creating and managing blogs
+                    effortlessly.</p>
+                <a>
+                    <button  href="{{ url_for('signup') }}" class="cta-btn">Get Started</button>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="md:col-span-2 mt-12">
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-[var(--primary-dark)] mb-2">Fast Writing</h3>
+                    <p class="text-gray-600">Focus on writing with our sleek, distraction-free editor.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-[var(--primary-dark)] mb-2">Organized Dashboard</h3>
+                    <p class="text-gray-600">Manage posts, drafts, and analytics in one place.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-[var(--primary-dark)] mb-2">Community Engagement</h3>
+                    <p class="text-gray-600">Connect with readers and fellow bloggers easily.</p>
+                </div>
+                <div class="feature-card">
+                    <h3 class="text-xl font-semibold text-[var(--primary-dark)] mb-2">Secure & Private</h3>
+                    <p class="text-gray-600">We ensure your data is always protected and private.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery -->
+        <section class="md:col-span-2 mt-12">
+            <h2 class="text-3xl font-bold text-[var(--primary-dark)] text-center mb-6">App Preview</h2>
+            <div class="photo-gallery">
+                <img src="./asset/labrador-news-25323.jpg" alt="Blog preview 1">
+                <img src="./asset/news-26983471.jpg" alt="Blog preview 2">
+                <img src="./asset/news-newspapers-folded-stacked-word-wooden-block-puzzle-dice-concept-newspaper-media-press-release-42301371.jpg"
+                    alt="Blog preview 3">
+                <img src="./asset/sample-4.jpg" alt="Blog preview 4">
+            </div>
+        </section>
+
+        <p class="text-center text-gray-500 mt-8 md:col-span-2">
+            Already have an account?
+            <a href="./login.html" class="text-[var(--primary)] hover:underline">Sign in</a>
+        </p>
+
+    </main>
+
+</body>
+
+</html>

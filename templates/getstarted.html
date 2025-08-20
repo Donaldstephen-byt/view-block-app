@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BlogApp - Access</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 1rem;
+  }
+
+  .auth-hub {
+    background-color: var(--card);
+    border-radius: 20px;
+    padding: 3rem 2rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    border: 1px solid var(--border);
+  }
+
+  .auth-hub h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .auth-hub p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+
+  .btn-primary, .social-btn {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+    color: white;
+    box-shadow: 0 5px 15px rgba(99,102,241,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(99,102,241,0.5);
+  }
+
+  .social-btn {
+    color: white;
+    border-radius: 50px;
+    font-weight: 600;
+  }
+
+  .google { background: #db4437; }
+  .facebook { background: #4267B2; }
+  .twitter { background: #1DA1F2; }
+
+  .social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+  }
+
+</style>
+</head>
+<body>
+
+<div class="auth-hub">
+  <h2>Welcome to BlogApp</h2>
+  <p>Access your account quickly or join our blogging community.</p>
+
+  <a href="./signup.html" class="btn-primary">Sign Up</a>
+  <a href="./login.html" class="btn-primary">Sign In</a>
+
+  <p class="text-[var(--muted)] mb-4">Or sign in with social media</p>
+
+  <a href="#" class="social-btn google">Continue with Google</a>
+  <a href="#" class="social-btn facebook">Continue with Facebook</a>
+  <a href="#" class="social-btn twitter">Continue with Twitter</a>
+</div>
+
+</body>
+</html>

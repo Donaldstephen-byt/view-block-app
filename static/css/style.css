@@ -1,0 +1,500 @@
+        :root {
+            --bg: #000;
+            --card: #0f172a;
+            --muted: #111;
+            --text: #000;
+            --accent: #6366f1;
+            --accent-strong: #4f46e5;
+            --ring: rgba(99, 102, 241, .45);
+            --ok: #16a34a;
+            --danger: #ef4444;
+            --border: #1f2a44;
+            --shadow: 0 10px 25px rgba(0, 0, 0, .35), 0 2px 10px rgba(0, 0, 0, .25);
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                --bg: #f6f7fb;
+                --card: #ffffff;
+                --muted: #5b6475;
+                --text: #0b1020;
+                --accent: #4f46e5;
+                --accent-strong: #4338ca;
+                --ring: rgba(79, 70, 229, .35);
+                --ok: #15803d;
+                --danger: #dc2626;
+                --border: #e5e7eb;
+                --shadow: 0 10px 25px rgba(17, 24, 39, .1), 0 2px 10px rgba(17, 24, 39, .06);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: auto;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--text);
+            display: grid;
+            place-items: center;
+            padding: 32px 16px;
+        }
+
+        .shell {
+            width: 100%;
+            max-width: 980px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+            z-index: 1000;
+
+
+        }
+
+        @media (min-width: 980px) {
+            .shell {
+                grid-template-columns: 1.1fr .9fr;
+            }
+        }
+
+        .brand {
+            display: none;
+        }
+
+        @media (min-width: 980px) {
+            .brand {
+                display: block;
+                border: 1px solid var(--border);
+                border-radius: 20px;
+                box-shadow: var(--shadow);
+                padding: 32px;
+                background: repeating-linear-gradient(to right,
+                        /* direction */
+                        #fff,
+                        /* start color */
+                        /* #fff 20%, */
+                        /* end of first color stop */
+                        #6366f1 20%,
+                        /* start of second color */
+                        #6366f1 40%
+                        /* end of second color stop */
+                    );
+                font-weight: 600;
+            }
+
+            .brand-inner {
+                border-radius: 16px;
+                height: 100%;
+                background: #f3f4f6;
+                display: grid;
+                align-content: space-between;
+                padding: 24px;
+                z-index: 300;
+            }
+
+            .display img {
+                width: 100%;
+                height: auto;
+                border-radius: 8px;
+
+            }
+
+
+            @keyframes display {
+                0% {
+                    transform: translateX(0);
+                }
+
+                33% {
+                    transform: translateX(-100%);
+                }
+
+                66% {
+                    transform: translateX(-200%);
+                }
+
+                100% {
+                    transform: translateX(0);
+                }
+            }
+
+            .brand-inner .display {
+                width: 70%;
+                margin: auto;
+                display: grid;
+                margin: 40px auto;
+                box-sizing: border-box;
+                border: 2px solid var(--border);
+                border-radius: 2px;
+                padding: 40px;
+                height: 70%;
+            }
+
+            .brand .logo {
+                display: inline-grid;
+                place-items: center;
+                width: 100%;
+                height: 56px;
+                border-radius: 14px;
+                background: var(--accent);
+                color: #fff;
+                font-weight: 700;
+                letter-spacing: .5px;
+                box-shadow: 0 10px 20px var(--ring);
+                margin: auto;
+                display: flex;
+                justify-content: space-around;
+            }
+
+            .brand h1 {
+                margin: 16px 0 8px;
+                font-size: 28px;
+                line-height: 1.2;
+            }
+
+            .brand p {
+                margin: 0;
+                color: var(--muted);
+            }
+
+            .brand .meta {
+                color: var(--muted);
+                font-size: 14px;
+            }
+        }
+
+        .card {
+            background: #f3f4f6;
+            border: 3px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 28px;
+            font-weight: 600;
+            font-size: 20px;
+        }
+
+        .header {
+            display: grid;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .header h2 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin: 0;
+            color: var(--muted);
+        }
+
+        form {
+            display: grid;
+            gap: 14px;
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .control {
+            position: relative;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            outline: none;
+            background: rgba(255, 255, 255, .02);
+            color: var(--text);
+            transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+        }
+
+        input::placeholder {
+            color: color-mix(in oklab, var(--muted) 70%, transparent);
+        }
+
+        input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px var(--ring);
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .hint {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .error {
+            display: none;
+            font-size: 12px;
+            color: var(--danger);
+        }
+
+        input:invalid[focused="true"]~.error {
+            display: block;
+        }
+
+        .row {
+            display: grid;
+            gap: 12px;
+        }
+
+        @media (min-width: 520px) {
+            .row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .terms {
+            display: grid;
+            grid-template-columns: 20px 1fr;
+            gap: 10px;
+            align-items: start;
+            font-size: 14px;
+            color: var(--muted);
+            margin: 6px 0 8px;
+        }
+
+        .terms input {
+            transform: translateY(2px);
+        }
+
+        button[type="submit"] {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 700;
+            letter-spacing: .2px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 12px 24px var(--ring);
+            transition: transform .06s ease, box-shadow .2s ease, filter .2s ease;
+        }
+
+        button[type="submit"]:hover {
+            filter: brightness(1.03);
+        }
+
+        button[type="submit"]:active {
+            transform: translateY(1px);
+            box-shadow: 0 6px 14px var(--ring);
+        }
+
+        .foot {
+            margin-top: 8px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .foot a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .foot a:hover {
+            text-decoration: underline;
+        }
+
+        /* Compact on very small screens */
+        @media (max-width: 360px) {
+            .card {
+                padding: 20px;
+            }
+
+            .header h2 {
+                font-size: 20px;
+            }
+        }
+
+
+
+  /* for login page */
+
+  :root {
+
+
+      --ring: rgba(99, 102, 241, .45);
+      --shadow: 0 10px 25px rgba(0, 0, 0, .35), 0 2px 10px rgba(0, 0, 0, .25);
+  }
+
+  @media (prefers-color-scheme: light) {
+      :root {
+          --shadow: 0 10px 25px rgba(17, 24, 39, .1), 0 2px 10px rgba(17, 24, 39, .06);
+      }
+  }
+
+  * {
+      box-sizing: border-box;
+  }
+
+  html,
+  .login-container {
+      height: 100%;
+  }
+
+  .login-container {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 1200px at 10% -20%, rgba(99, 102, 241, .25), transparent 40%),
+          radial-gradient(900px 900px at 110% 120%, rgba(99, 102, 241, .18), transparent 40%),
+          var(--bg);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+  }
+
+  .card-login {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(50deg, #fff, red, transparent);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      padding: 28px;
+      font-weight: 600;
+  }
+
+  .header {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+      text-align: center;
+  }
+
+  .header h2 {
+      margin: 0;
+      font-size: 26px;
+  }
+
+  .header p {
+      margin: 0;
+      color: var(--muted);
+  }
+
+  form {
+      display: grid;
+      gap: 16px;
+  }
+
+  .field {
+      display: grid;
+      gap: 6px;
+  }
+
+  label {
+      font-size: 14px;
+      color: var(--muted);
+      text-align: left;
+  }
+
+  .control {
+      position: relative;
+  }
+
+  input[type="email"],
+  input[type="password"] {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, .02);
+      color: var(--text);
+      transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+
+  input::placeholder {
+      color: color-mix(in oklab, var(--muted) 70%, transparent);
+  }
+
+  input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--ring);
+      background: rgba(255, 255, 255, .04);
+      outline: none;
+  }
+
+  .options {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+  }
+
+  .options a {
+      color: var(--accent);
+      text-decoration: none;
+  }
+
+  .options a:hover {
+      text-decoration: underline;
+  }
+
+  button[type="submit"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      letter-spacing: .2px;
+      background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 12px 24px var(--ring);
+      transition: transform .06s ease, box-shadow .2s ease, filter .2s ease;
+  }
+
+  button[type="submit"]:hover {
+      filter: brightness(1.03);
+  }
+
+  button[type="submit"]:active {
+      transform: translateY(1px);
+      box-shadow: 0 6px 14px var(--ring);
+  }
+
+  .foot {
+      margin-top: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+  }
+
+  .foot a {
+      color: var(--accent);
+      text-decoration: none;
+  }
+
+  .foot a:hover {
+      text-decoration: underline;
+  }
+
+
+

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign Up</title>
+    <meta name="description" content="Clean, professional sign‑up form" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <main class="shell" role="main">
+        <aside class="brand" aria-hidden="true">
+            <div class="brand-inner">
+                <div>
+                    <div class="logo" aria-hidden="true">CSC121 <span>
+                            <h6>since we dont have name yet</h6>
+                        </span></div>
+                    <h1>Create your account</h1>
+                    <p>Join our community and start building today. Fast, secure and privacy‑first.</p>
+                    <div class="display">
+                        <img src="./asset/labrador-news-25323.jpg" alt="first-image">
+                        <img src="./asset/news-26983471.jpg" alt="second-img">
+                        <img src="./asset/news-newspapers-folded-stacked-word-wooden-block-puzzle-dice-concept-newspaper-media-press-release-42301371.jpg"
+                            alt="">
+
+                    </div>
+                </div>
+                <div class="meta">By signing up you agree to our Terms and acknowledge the Privacy Policy.</div>
+            </div>
+        </aside>
+
+        <section class="card" aria-label="Sign up form">
+            <header class="header">
+                <h2>Sign up</h2>
+                <p>Please fill in your details to create an account.</p>
+            </header>
+
+            <form action="#" method="post" novalidate>
+                <div class="row">
+                    <div class="field">
+                        <label for="firstName">First name</label>
+                        <div class="control">
+                            <input id="firstName" name="firstName" type="text" placeholder="first name" required
+                                minlength="2" maxlength="40" onblur="this.setAttribute('focused','true')" />
+                            <div class="error" aria-live="polite">Please enter your first name (min 2 characters).</div>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="lastName">Last name</label>
+                        <div class="control">
+                            <input id="lastName" name="lastName" type="text" placeholder="last Name" required
+                                minlength="2" maxlength="40" onblur="this.setAttribute('focused','true')" />
+                            <div class="error" aria-live="polite">Please enter your last name (min 2 characters).</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email address</label>
+                    <div class="control">
+                        <input id="email" name="email" type="email" placeholder="you@example.com" required
+                            inputmode="email" autocomplete="email" onblur="this.setAttribute('focused','true')" />
+                        <div class="error" aria-live="polite">Enter a valid email address.</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="control">
+                        <input id="password" name="password" type="password" placeholder="At least 8 characters"
+                            required minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}"
+                            aria-describedby="pwHint" onblur="this.setAttribute('focused','true')" />
+                        <div id="pwHint" class="hint">Use 8+ chars with a mix of uppercase, lowercase, and numbers.
+                        </div>
+                        <div class="error" aria-live="polite">Password must be 8+ chars, include upper & lower case and
+                            a number.</div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="confirmPassword">Confirm password</label>
+                    <div class="control">
+                        <input id="confirmPassword" name="confirmPassword" type="password"
+                            placeholder="Re‑enter password" required minlength="8"
+                            onblur="this.setAttribute('focused','true')" />
+                        <div class="hint">Make sure this matches the password above.</div>
+                        <div class="error" aria-live="polite">Please confirm your password.</div>
+                    </div>
+                </div>
+
+
+
+                <label class="terms">
+                    <input type="checkbox" name="terms" required />
+                    <span>I agree to the <a href="#" target="_blank" rel="noopener">Terms</a> and <a href="#"
+                            target="_blank" rel="noopener">Privacy Policy</a>.</span>
+                </label>
+
+                <div></div>
+
+                <button type="submit">Create accoun</button>
+            </form>
+
+            <div class="foot">Already have an account? <a href="./login.html">Sign in</a></div>
+        </section>
+    </main>
+</body>
+
+</html>
